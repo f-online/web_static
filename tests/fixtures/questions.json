@@ -1,0 +1,74 @@
+[
+  {
+    "txt_text": "Vorrang",
+    "subTopics": [
+      {
+        "txt_text": "Vorrang",
+        "questions": [
+          {
+            "qst_id": 12,
+            "txt_text": "Sie nähern sich dieser Kreuzung und wollen links einbiegen. Haben Sie Wartepflicht oder Vorrang?",
+            "qst_image": 100163,
+            "video_url": "https://youtu.be/_KZw9iwFPW0?t=1952",
+            "answers": [
+              { "txt_text": "Ich habe Wartepflicht gegenüber einem Rechtskommenden", "ans_correct": 1 },
+              { "txt_text": "Ich habe Vorrang gegenüber dem Schienenfahrzeug", "ans_correct": 0 },
+              { "txt_text": "Ich habe Wartepflicht gegenüber einem Linkskommenden", "ans_correct": 0 },
+              { "txt_text": "Ich habe Wartepflicht gegenüber einem Gegenverkehr", "ans_correct": 1 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "txt_text": "Verkehrszeichen",
+    "subTopics": [
+      {
+        "txt_text": "Hinweiszeichen",
+        "questions": [
+          {
+            "qst_id": 858,
+            "txt_text": "Sie wollen bei der Kreuzung in die linke Querstraße einfahren. Wie verhalten Sie sich?",
+            "qst_image": 9049,
+            "video_url": null,
+            "answers": [
+              { "txt_text": "Ich werde entlang der eingezeichneten Strecke fahren", "ans_correct": 1 },
+              { "txt_text": "Ich werde hier links einbiegen", "ans_correct": 0 },
+              {
+                "txt_text": "Ich darf hier links einbiegen, wenn die Kreuzung durch Lichtzeichen geregelt ist",
+                "ans_correct": 0
+              },
+              {
+                "txt_text": "Ich fahre geradeaus weiter, da dieses Verkehrszeichen nur für Radfahrer gilt",
+                "ans_correct": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "txt_text": "A - Fragen",
+    "subTopics": [
+      {
+        "txt_text": "A - Fahrzeugtechnik",
+        "questions": [
+          {
+            "qst_id": 537,
+            "txt_text": "Bei welchen Fahrmanövern ist eine rutschende Kupplung gefährlich?",
+            "qst_image": null,
+            "video_url": null,
+            "answers": [
+              { "txt_text": "Bei längeren Bergabfahrten", "ans_correct": 1 },
+              { "txt_text": "Beim Hintereinanderfahren in der Kolonne", "ans_correct": 0 },
+              { "txt_text": "Beim Überholen", "ans_correct": 1 },
+              { "txt_text": "Bei einer Notbremsung", "ans_correct": 0 }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
