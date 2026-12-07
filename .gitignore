@@ -183,3 +183,6 @@ dist/
 
 src/assets/thumbnails/
 sheet.csv
+# Playwright
+/test-results/
+/playwright-report/

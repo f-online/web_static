@@ -1,17 +1,22 @@
+# All npm and GitHub Actions updates come as one weekly pull request.
+# It is tested by .github/workflows/test.yml (auto-merge is off, see there).
 version: 2
-updates:
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "sunday"
-      time: "08:00"
-      timezone: "Europe/Berlin"
 
-  - package-ecosystem: "github-actions"
-    directory: "/"
+multi-ecosystem-groups:
+  weekly-updates:
     schedule:
-      interval: "weekly"
-      day: "sunday"
-      time: "08:00"
-      timezone: "Europe/Berlin"
+      interval: 'weekly'
+      day: 'sunday'
+      time: '08:00'
+      timezone: 'Europe/Berlin'
+
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/'
+    patterns: ['*']
+    multi-ecosystem-group: 'weekly-updates'
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    patterns: ['*']
+    multi-ecosystem-group: 'weekly-updates'

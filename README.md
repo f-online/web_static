@@ -14,10 +14,28 @@ npm run build     # downloads video thumbnails, then builds into dist/
 npm run preview   # serve the built dist/ locally
 ```
 
+### Tests
+
+The tests in `tests/` use [Playwright](https://playwright.dev). They check the build output, such as pages, sitemap, `ads.txt`, `_redirects` and broken internal links. They also check in a browser that the main elements of the important pages are visible (start page, navigation and mobile menu, Fahrschulen, question pages, 404, upgrade page).
+They run against the built site, with the question pages built from `tests/fixtures/questions.json` instead of the API:
+
+```sh
+npx playwright install chromium   # once
+npm run build:fixtures            # build with the question fixture
+npm test                          # serves dist/ and runs the tests
+```
+
+GitHub Actions runs the build and the tests for every pull request (`.github/workflows/test.yml`).
+
+### Dependency updates
+
+Dependabot opens one pull request per week (Sunday) with all npm and GitHub Actions updates (`.github/dependabot.yml`). Merge it when the tests pass.
+To merge these pull requests automatically once the tests pass, set the repository variable `DEPENDABOT_AUTO_MERGE` to `true` (Settings → Secrets and variables → Actions → Variables). It is not set yet.
+
 ### Question pages
 
 The pages under `/at/fragenkatalog/` are generated at build time from the F-Online app export.
-Set `FONLINE_API_KEY` (in your shell or in a `.env` file) to build them; without it these pages are skipped (local development and CI work without the key).
+Set `FONLINE_API_KEY` (in your shell or in a `.env` file) to build them; without it these pages are skipped. Local development works without the key, and CI and the tests use `FONLINE_QUESTIONS_FILE` instead (see Tests).
 The Cloudflare Pages build must have `FONLINE_API_KEY` set.
 
 The explanation-video thumbnails are downloaded by `downloadThumbnails.sh` from a Google Sheet into `src/assets/thumbnails/` (not committed) and resized during the build.
