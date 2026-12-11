@@ -99,9 +99,16 @@ test('internal links and assets point to existing files', () => {
   expect(broken).toEqual([]);
 });
 
-test('the "Stand" date of the questions is the same everywhere', () => {
-  // src/data/questionsDate.ts is the only place to change it
-  const date = readFileSync('src/data/questionsDate.ts', 'utf-8').match(/QUESTIONS_DATE = '([\d.]+)'/)![1];
-  expect(read('at/index.html')).toContain(`Stand: ${date}`);
-  expect(read('at/faq/index.html')).toContain(`Fragenstand: ${date}`);
+test('the dates of the questions come from one file', () => {
+  // src/data/questionsDate.ts is the only place to change them
+  const source = readFileSync('src/data/questionsDate.ts', 'utf-8');
+  const date = (name: string) => source.match(new RegExp(`${name} = '([\\d.]+)'`))![1];
+  const lastUpdate = date('QUESTIONS_LAST_UPDATE');
+  const ministryDate = date('QUESTIONS_MINISTRY_DATE');
+
+  expect(read('at/index.html')).toContain(`Stand: ${lastUpdate}`);
+  const faq = read('at/faq/index.html');
+  expect(faq).toContain(`letzte Aktualisierung der offiziellen Fragen vom ${lastUpdate}`);
+  expect(faq).toContain(`Fragenstand Ministerium: ${ministryDate}`);
+  expect(faq).toContain(`Fragenstand: ${lastUpdate}`);
 });
