@@ -116,6 +116,19 @@ test('Mediadaten page is linked from the footer and the Kontakt page', async ({ 
   );
 });
 
+test('Bernhard Hummel page is linked from his quote on the start page', async ({ page }) => {
+  await page.goto('/at/');
+  await page.getByRole('link', { name: 'Bernhard Hummel', exact: true }).click();
+  await expect(page).toHaveURL('/at/bernhard-hummel/');
+
+  await expectLayout(page);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bernhard Hummel');
+  await expect(page.getByRole('heading', { name: 'Das Fahrschulbuch Österreich' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Buch bei Amazon' })).toHaveAttribute('href', /^https:\/\/amzn\.to\//);
+  const schema = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(schema).toMatchObject({ '@type': 'Person', name: 'Bernhard Hummel' });
+});
+
 test.describe('mobile', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
