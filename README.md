@@ -44,7 +44,8 @@ The explanation-video thumbnails are downloaded by `downloadThumbnails.sh` from 
 
 | What                          | Where                                                                                     |
 | ----------------------------- | ----------------------------------------------------------------------------------------- |
-| Start page (`/at/`)           | `src/pages/at/index.astro` (login box title/subtitle incl. "Stand" date of the questions) |
+| Start page (`/at/`)           | `src/pages/at/index.astro` (login box title/subtitle)                                     |
+| "Stand" date of the questions | `src/data/questionsDate.ts` (shown on the start page and in the FAQ)                      |
 | Static pages                  | `src/pages/at/*.astro` (`about-us`, `agb`, `impressum`, `kontakt`, `faq`, `reviews`)      |
 | Fragenupdates                 | `src/pages/at/fragenupdate-DD-MM-YYYY.md`, one Markdown file per update                   |
 | FAQ                           | `src/data/faq.ts` (shown in this order; the start page shows the first 5)                 |

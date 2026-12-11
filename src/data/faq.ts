@@ -1,8 +1,10 @@
+import { QUESTIONS_DATE } from './questionsDate';
+
 // Shown in this order. Pages can show only the first N entries (see FAQ.astro).
 export const faqs: { question: string; answer: string }[] = [
   {
     question: 'Welche Prüfungsfragen werden verwendet?',
-    answer: `<p>Auf F-Online werden nur die offiziellen Fragen des österreichichen Verkehrsministeriums verwendet (letzte Aktualisierung der offiziellen Fragen vom 16.09.2026; Fragenstand Ministerium: 16.09.2026). Die Fragen erhalten wir direkt vom Verkehrsministerium. Derzeit sind es über 3.000 Fragen, die wir auf F-Online in den verschiedensten Führerscheinmodule (A,B,C,D,E,F,BE,AM-Moped) anbieten können. Änderungen des Verkehrsministeriums werden sofort auf F-Online aktualisiert. Die Fragen sind daher immer aktuell und up to date (Fragenstand: 16.09.2026).</p>`,
+    answer: `<p>Auf F-Online werden nur die offiziellen Fragen des österreichichen Verkehrsministeriums verwendet (letzte Aktualisierung der offiziellen Fragen vom ${QUESTIONS_DATE}; Fragenstand Ministerium: ${QUESTIONS_DATE}). Die Fragen erhalten wir direkt vom Verkehrsministerium. Derzeit sind es über 3.000 Fragen, die wir auf F-Online in den verschiedensten Führerscheinmodule (A,B,C,D,E,F,BE,AM-Moped) anbieten können. Änderungen des Verkehrsministeriums werden sofort auf F-Online aktualisiert. Die Fragen sind daher immer aktuell und up to date (Fragenstand: ${QUESTIONS_DATE}).</p>`,
   },
   {
     question: 'Kann ich auf den Moped Führerschein lernen?',
