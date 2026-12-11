@@ -21,7 +21,6 @@ test('all pages are built', () => {
     'at/about-us/index.html',
     'at/agb/index.html',
     'at/faq/index.html',
-    'at/impressum/index.html',
     'at/kontakt/index.html',
     'at/reviews/index.html',
     'at/fahrschulen/index.html',
@@ -53,6 +52,7 @@ test('static files for apps, ads and hosting are there', () => {
   expect(redirects).toMatch(/^\/ \/at\/ 301$/m);
   expect(redirects).toMatch(/^\/at\/frage\/\* https:\/\/app\.f-online\.at\/#question\/:splat 302$/m);
   expect(redirects).toMatch(/^\/sitemap\/\* \/:splat 200$/m);
+  expect(redirects).toMatch(/^\/at\/impressum\/ \/at\/kontakt\/ 301$/m);
 });
 
 test('sitemap lists the pages', () => {
