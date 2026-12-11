@@ -19,6 +19,7 @@ test('all pages are built', () => {
     'upgrade/index.html',
     'at/index.html',
     'at/about-us/index.html',
+    'at/bernhard-hummel/index.html',
     'at/agb/index.html',
     'at/faq/index.html',
     'at/kontakt/index.html',

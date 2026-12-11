@@ -1,0 +1,173 @@
+---
+// Page about Bernhard Hummel (issue #5), linked from his quote on the start page.
+// Facts are taken from https://www.bernhardhummel.at/ (Über mich, Bücher, YouTube).
+// The Amazon links are his own short links from https://www.bernhardhummel.at/Buecher/.
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ButtonLink from '../../components/ButtonLink.astro';
+import Section from '../../components/Section.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import CheckCircle from '../../icons/check-circle.svg';
+import bernhardHummel from '../../assets/bernhard-hummel.png';
+
+const website = 'https://www.bernhardhummel.at/';
+const youtube = 'https://www.youtube.com/bernhardhummel';
+
+const mainBook = {
+  title: 'Fahrschulbuch Österreich – Grundwissen + B-Teil',
+  edition: '4. Auflage, inkl. QR-Codes mit Videocoaching',
+  paperback: 'https://amzn.to/3iApfen',
+  ebook: 'https://amzn.to/3VJWl9S',
+};
+
+const moreBooks = [
+  {
+    title: 'Die praktische Fahrprüfung in Österreich – Vorbereitung bringt Sicherheit!',
+    info: 'Für die praktische Prüfung, inkl. QR-Codes mit Videocoaching.',
+    url: 'https://amzn.to/3QMmWmE',
+  },
+  {
+    title: 'Durchfallen vermeiden – Insiderwissen vom Prüfer',
+    info: 'Mentale Vorbereitung auf die praktische Fahrprüfung: die häufigsten Fehler und worauf Prüfer wirklich achten.',
+    url: 'https://amzn.to/4bDY6z4',
+  },
+  {
+    title: 'Fahrschulbuch Österreich – Anhänger: schwere Anhänger ziehen',
+    info: 'Für die Ausbildung „BE“ und „Code 96“.',
+    url: 'https://amzn.to/3iArVso',
+  },
+];
+
+const roles = [
+  'Fahrprüfer im Auftrag der Landespolizeidirektion Wien',
+  'Ausbildner von Fahr(schul)lehrerInnen und FahrprüferInnen',
+  'Fahrsicherheitstrainer',
+  'Buchautor und YouTuber',
+];
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Bernhard Hummel',
+  jobTitle: 'Fahrprüfer, Fahr(schul)lehrerInnenausbildner und Buchautor',
+  url: website,
+  sameAs: [website, youtube],
+};
+---
+
+<BaseLayout
+  title="Bernhard Hummel – Fahrprüfer und Autor des Fahrschulbuch Österreich"
+  description="Bernhard Hummel ist Fahrprüfer, Ausbildner von Fahrlehrer:innen und Autor des Fahrschulbuch Österreich. Mit seinen Erklärvideos auf F-Online lernst du für die Führerscheinprüfung."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
+  <Section class="bg-fonline-50">
+    <div class="flex flex-col md:flex-row items-center gap-10">
+      <Image
+        src={bernhardHummel}
+        alt="Bernhard Hummel"
+        width={240}
+        height={240}
+        densities={[1, 2]}
+        loading="eager"
+        class="w-48 h-48 md:w-60 md:h-60 object-cover rounded-l-xl rounded-t-xl shrink-0"
+      />
+      <div>
+        <h1 class="text-4xl md:text-5xl font-bold">Bernhard Hummel</h1>
+        <p class="text-xl text-gray-500 mt-2">Fahrprüfer, Fahr(schul)lehrerInnenausbildner und Buchautor</p>
+        <p class="mt-6 max-w-prose">
+          Bernhard Hummel bildet in Österreich Fahrlehrer:innen und Fahrprüfer:innen aus und nimmt selbst
+          Führerscheinprüfungen ab. Sein Wissen gibt er im <strong>Fahrschulbuch Österreich</strong> und in seinen
+          Erklärvideos weiter, die du auch auf F-Online zu vielen Prüfungsfragen findest.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeader title="Das Fahrschulbuch Österreich" subtitle="Grundwissen + B-Teil für den Führerschein B" />
+    <div class="max-w-3xl mx-auto bg-fonline-50 rounded-l-xl rounded-t-xl p-6 md:p-10">
+      <h3 class="text-2xl font-bold text-fonline-700">{mainBook.title}</h3>
+      <p class="text-gray-500 mt-1">{mainBook.edition}</p>
+      <p class="mt-4">
+        Das Buch von Bernhard Hummel erklärt den Stoff für die theoretische Führerscheinprüfung: das Grundwissen und den
+        B-Teil. Über QR-Codes im Buch kommst du direkt zu seinen Videos, in denen er schwierige Themen Schritt für
+        Schritt erklärt.
+      </p>
+      <figure class="mt-6 border-l-4 border-fonline-500 pl-4">
+        <blockquote class="italic">
+          „F-Online bietet eine optimale und kostenlose Ergänzung zu meinem Fahrschulbuch bei der Vorbereitung auf die
+          theoretische Prüfung mit allen offiziellen Fragen!“
+        </blockquote>
+        <figcaption class="text-sm text-gray-500 mt-1">– Bernhard Hummel</figcaption>
+      </figure>
+      <div class="flex flex-col sm:flex-row gap-4 mt-8">
+        <ButtonLink href={mainBook.paperback} target="_blank" rel="sponsored noopener">
+          Buch bei Amazon
+        </ButtonLink>
+        <ButtonLink href={mainBook.ebook} variant="secondary" target="_blank" rel="sponsored noopener">
+          eBook bei Amazon
+        </ButtonLink>
+      </div>
+      <p class="text-xs text-gray-500 mt-4">Die Amazon-Links sind Affiliate-Links von Bernhard Hummel.</p>
+    </div>
+  </Section>
+
+  <Section class="bg-fonline-50">
+    <SectionHeader title="Über Bernhard Hummel" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+      <div>
+        <p>
+          Bernhard Hummel hat Lehramt an der Pädagogischen Hochschule Wien studiert und die Fahrlehrerakademie besucht,
+          an der er später selbst als Vortragender Fahr(schul)lehrer:innen ausgebildet hat. Nach einigen Jahren als
+          Fahrschullehrer und Manager, mit über 6.000 ausgebildeten Fahrschüler:innen und Fahrlehrer:innen, hat er sein
+          eigenes Unternehmen gegründet.
+        </p>
+        <p>
+          Mehr über ihn findest du auf seiner Website{' '}
+          <a href={website} target="_blank" rel="noopener">
+            bernhardhummel.at
+          </a>
+          .
+        </p>
+      </div>
+      <ul class="space-y-3">
+        {roles.map((role) => (
+          <li class="flex items-start gap-3">
+            <CheckCircle class="w-6 h-6 shrink-0 text-fonline-500" aria-hidden="true" />
+            {role}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeader
+      title="Erklärvideos"
+      subtitle="Zu vielen Fragen auf F-Online gibt es ein Video von Bernhard Hummel, das die richtige Antwort erklärt."
+    />
+    <div class="text-center flex flex-col sm:flex-row gap-4 justify-center">
+      <ButtonLink href={youtube} target="_blank" rel="noopener">
+        Zum YouTube-Kanal
+      </ButtonLink>
+      <ButtonLink href="/at/fragenkatalog/alle-fragen/" variant="secondary">
+        Zum Fragenkatalog
+      </ButtonLink>
+    </div>
+  </Section>
+
+  <Section class="bg-fonline-50">
+    <SectionHeader title="Weitere Bücher von Bernhard Hummel" />
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      {moreBooks.map(({ title, info, url }) => (
+        <div class="flex flex-col bg-white rounded-l-xl rounded-t-xl p-6">
+          <h3 class="text-lg font-bold">{title}</h3>
+          <p class="text-gray-500 mb-4">{info}</p>
+          <a href={url} target="_blank" rel="sponsored noopener" class="mt-auto">
+            Bei Amazon ansehen
+          </a>
+        </div>
+      ))}
+    </div>
+  </Section>
+</BaseLayout>
