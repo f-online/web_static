@@ -25,7 +25,8 @@ const reviews = defineCollection({
     stars: z.number().int().min(1).max(5),
     date: z.coerce.date(),
     url: z.url(),
-    text: z.string(),
+    // **text** marks a passage to highlight
+    text: z.string().refine((text) => text.split('**').length % 2 === 1, 'unclosed ** highlight'),
   }),
 });
 
