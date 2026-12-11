@@ -64,6 +64,13 @@ test('sitemap lists the pages', () => {
   expect(sitemap).toContain('<loc>https://www.f-online.app/at/</loc>');
   expect(sitemap).toContain('<loc>https://www.f-online.app/at/fahrschulen/</loc>');
   expect(sitemap).toContain('<loc>https://www.f-online.app/at/fragenkatalog/frage/12/</loc>');
+  expect(sitemap).not.toContain('/upgrade/');
+  expect(sitemap).not.toContain('404');
+
+  expect(read('robots.txt')).toContain('Sitemap: https://www.f-online.app/sitemap-index.xml');
+  expect(read('at/index.html')).toContain('<link rel="sitemap" href="/sitemap-index.xml">');
+  expect(read('at/index.html')).not.toContain('noindex');
+  expect(read('upgrade/index.html')).toContain('<meta name="robots" content="noindex">');
 });
 
 test('no JavaScript bundles are shipped', () => {

@@ -9,7 +9,12 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // the upgrade page only works when opened from the app (?account=...), so keep it out of search results
+      filter: (page) => !page.startsWith('https://www.f-online.app/upgrade/'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
