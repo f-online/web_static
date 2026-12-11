@@ -42,19 +42,20 @@ The explanation-video thumbnails are downloaded by `downloadThumbnails.sh` from 
 
 ## Editing content
 
-| What                          | Where                                                                                     |
-| ----------------------------- | ----------------------------------------------------------------------------------------- |
-| Start page (`/at/`)           | `src/pages/at/index.astro` (login box title/subtitle incl. "Stand" date of the questions) |
-| Static pages                  | `src/pages/at/*.astro` (`about-us`, `agb`, `impressum`, `kontakt`, `faq`, `reviews`)      |
-| Fragenupdates                 | `src/pages/at/fragenupdate-DD-MM-YYYY.md`, one Markdown file per update                   |
-| FAQ                           | `src/data/faq.ts` (shown in this order; the start page shows the first 5)                 |
-| Reviews                       | `src/content/reviews.yaml` (newest first; the start page shows the newest 6)              |
-| Driving schools (Fahrschulen) | `src/content/driving-schools.yaml`, logos in `src/assets/driving-schools/`                |
-| Team                          | `src/components/Team.astro`, photos in `src/assets/team/`                                 |
-| Features ("Warum F-Online?")  | `src/components/Features.astro`, icons in `src/assets/features/`                          |
-| Navigation / footer links     | `src/components/Nav.astro`, `src/components/Footer.astro`                                 |
-| Redirects                     | `public/_redirects`                                                                       |
-| Static files                  | `public/` (served as-is, e.g. `ads.txt`, `media/*.pdf`)                                   |
+| What                          | Where                                                                                      |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| Start page (`/at/`)           | `src/pages/at/index.astro` (login box title/subtitle)                                      |
+| Dates of the questions        | `src/data/questionsDate.ts` (last update, used everywhere; ministry date, only in the FAQ) |
+| Static pages                  | `src/pages/at/*.astro` (`about-us`, `agb`, `impressum`, `kontakt`, `faq`, `reviews`)       |
+| Fragenupdates                 | `src/pages/at/fragenupdate-DD-MM-YYYY.md`, one Markdown file per update                    |
+| FAQ                           | `src/data/faq.ts` (shown in this order; the start page shows the first 5)                  |
+| Reviews                       | `src/content/reviews.yaml` (newest first; the start page shows the newest 6)               |
+| Driving schools (Fahrschulen) | `src/content/driving-schools.yaml`, logos in `src/assets/driving-schools/`                 |
+| Team                          | `src/components/Team.astro`, photos in `src/assets/team/`                                  |
+| Features ("Warum F-Online?")  | `src/components/Features.astro`, icons in `src/assets/features/`                           |
+| Navigation / footer links     | `src/components/Nav.astro`, `src/components/Footer.astro`                                  |
+| Redirects                     | `public/_redirects`                                                                        |
+| Static files                  | `public/` (served as-is, e.g. `ads.txt`, `media/*.pdf`)                                    |
 
 ### Add a Fragenupdate
 
