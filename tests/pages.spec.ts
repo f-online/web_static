@@ -93,6 +93,29 @@ test('login page has its own form', async ({ page }) => {
   );
 });
 
+test('Mediadaten page is linked from the footer and the Kontakt page', async ({ page }) => {
+  await page.goto('/at/kontakt/');
+  await expect(page.locator('main').getByRole('link', { name: 'Mediadaten' })).toHaveAttribute(
+    'href',
+    '/at/mediadaten/',
+  );
+  await page.locator('footer').getByRole('link', { name: 'Werben auf F-Online' }).click();
+  await expect(page).toHaveURL('/at/mediadaten/');
+
+  await expectLayout(page);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Jeden dritten Führerscheinanfänger in Österreich erreichen',
+  );
+  for (const section of ['Marktführer-Reichweite', 'Kaufwillige Zielgruppe', 'Starke Werbeformen']) {
+    await expect(page.getByRole('heading', { level: 2, name: section })).toBeVisible();
+  }
+  await expect(page.getByText('gelernte Fragen pro Tag')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Jetzt anfragen' })).toHaveAttribute(
+    'href',
+    'mailto:werbung@f-online.at?subject=Anfrage%20F-Online%20Werbung',
+  );
+});
+
 test.describe('mobile', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
