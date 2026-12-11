@@ -18,10 +18,7 @@ test.afterEach(async ({ page }) => {
 async function expectLayout(page: Page) {
   await expect(page.getByRole('link', { name: 'F-Online Logo F-Online' }).first()).toBeVisible();
   await expect(page.locator('footer')).toContainText('Made with ♥ by F-Online.');
-  await expect(page.locator('footer').getByRole('link', { name: 'Impressum' })).toHaveAttribute(
-    'href',
-    '/at/impressum/',
-  );
+  await expect(page.locator('footer').getByRole('link', { name: 'Impressum' })).toHaveAttribute('href', '/at/kontakt/');
 }
 
 test('start page shows the main sections', async ({ page }) => {
@@ -83,8 +80,7 @@ const staticPages: [string, string][] = [
   ['/at/about-us/', 'Die erste und einzige kostenlose Führerschein-Lernplattform in Österreich'],
   ['/at/agb/', 'Allgemeine Geschäftsbedingungen'],
   ['/at/faq/', 'Frequently Asked Questions (FAQ)'],
-  ['/at/impressum/', 'Impressum'],
-  ['/at/kontakt/', 'Kontakt'],
+  ['/at/kontakt/', 'Kontakt & Impressum'],
   ['/at/reviews/', 'Reviews'],
   ['/at/fragenupdate-01-01-2025/', 'Fragenupdate 01.01.2025'],
   ['/at/fragenupdate-29-03-2024/', 'Fragenupdate 29.03.24'],

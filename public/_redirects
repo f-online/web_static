@@ -40,6 +40,10 @@ https://fonline.at/* https://www.f-online.app/at/ 301!
 # Only one country (Austria) is live, so the root redirects to it
 / /at/ 301
 
+# Impressum and Kontakt are one page
+/at/impressum /at/kontakt/ 301
+/at/impressum/ /at/kontakt/ 301
+
 # permalink for questions (used e.g. in books to link to questions)
 /at/frage/* https://app.f-online.at/#question/:splat 302
 
