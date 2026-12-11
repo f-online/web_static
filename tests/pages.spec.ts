@@ -72,6 +72,27 @@ test('reviews show highlighted passages', async ({ page }) => {
   await expect(page.getByText('**')).toHaveCount(0);
 });
 
+test('login page has its own form', async ({ page }) => {
+  await page.goto('/at/');
+  await page.locator('nav').first().getByRole('link', { name: 'Anmelden', exact: true }).click();
+  await expect(page).toHaveURL('/at/login/');
+
+  await expectLayout(page);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Anmelden');
+  const form = page.locator('form[action="//app.f-online.at/auth"][method="post"]');
+  await expect(form.getByLabel('E-Mail:')).toHaveAttribute('autocomplete', 'username');
+  await expect(form.getByLabel('Passwort:')).toHaveAttribute('autocomplete', 'current-password');
+  await expect(form.getByRole('button', { name: 'Anmelden' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Passwort vergessen?' })).toHaveAttribute(
+    'href',
+    'https://app.f-online.at/#forgotpwd',
+  );
+  await expect(page.getByRole('link', { name: 'Kostenloses Lernkonto erstellen' })).toHaveAttribute(
+    'href',
+    'https://app.f-online.at/#register',
+  );
+});
+
 test.describe('mobile', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
@@ -84,6 +105,7 @@ test.describe('mobile', () => {
     await expect(menu).toBeVisible();
     await expect(menu.getByRole('link', { name: 'Startseite' })).toBeVisible();
     await expect(menu.getByRole('link', { name: 'Fahrschulen' })).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Anmelden' })).toHaveAttribute('href', '/at/login/');
 
     await menu.getByRole('button', { name: 'Menü schließen' }).click();
     await expect(menu).toBeHidden();

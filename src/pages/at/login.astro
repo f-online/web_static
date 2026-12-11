@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ButtonLink from '../../components/ButtonLink.astro';
+import LoginForm from '../../components/LoginForm.astro';
+import Section from '../../components/Section.astro';
+---
+
+<BaseLayout
+  title="Anmelden"
+  description="Melde dich bei F-Online an und lerne kostenlos für den Führerschein in Österreich."
+>
+  <Section class="bg-fonline-50">
+    <div class="bg-white p-6 md:p-10 rounded-l-xl rounded-t-xl max-w-lg mx-auto text-center">
+      <h1 class="text-3xl md:text-4xl font-semibold">Anmelden</h1>
+      <p class="text-gray-500 mt-3">Willkommen zurück! Melde dich an und lerne dort weiter, wo du aufgehört hast.</p>
+
+      <LoginForm class="mt-8 mb-4" />
+
+      <p class="text-sm text-right mb-8">
+        <a href="https://app.f-online.at/#forgotpwd">Passwort vergessen?</a>
+      </p>
+
+      <hr />
+
+      <div class="text-gray-700 pt-5 mb-8">
+        <div>Du hast keinen Account?</div>
+        <div class="mt-6">
+          <ButtonLink href="https://app.f-online.at/#register" variant="secondary">
+            Kostenloses Lernkonto erstellen
+          </ButtonLink>
+        </div>
+      </div>
+
+      <hr />
+
+      <p class="flex gap-4 justify-center">
+        <a href="https://apps.apple.com/at/app/f-online/id1119605799">
+          <img src="/download-app-store.svg" alt="Download on App Store" class="h-16" />
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=at.f_online.android">
+          <img src="/download-play-store.svg" alt="Download on Play Store" class="h-16" />
+        </a>
+      </p>
+    </div>
+  </Section>
+</BaseLayout>

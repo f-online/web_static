@@ -22,6 +22,7 @@ test('all pages are built', () => {
     'at/agb/index.html',
     'at/faq/index.html',
     'at/kontakt/index.html',
+    'at/login/index.html',
     'at/reviews/index.html',
     'at/fahrschulen/index.html',
     'at/fragenupdate-01-01-2025/index.html',

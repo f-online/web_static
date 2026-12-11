@@ -1,0 +1,54 @@
+---
+// Login form, posts to the app server, which logs in and redirects to the app
+// (on wrong credentials: to the app's login form with an error message).
+// The slot is for extra buttons next to "Anmelden".
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<form action="//app.f-online.at/auth" method="post" class:list={['text-left', className]}>
+  <div class="mb-5">
+    <label for="mail" class="font-semibold">
+      E-Mail:
+    </label>
+    <div class="mt-1">
+      <input
+        type="email"
+        name="username"
+        placeholder="max@mustermann.de"
+        id="mail"
+        autocomplete="username"
+        required
+        class="w-full border-gray-500 rounded-sm py-2 focus:border-fonline-500 focus:ring-fonline-500"
+      />
+    </div>
+  </div>
+
+  <div class="mb-5">
+    <label for="password" class="font-semibold">
+      Passwort:
+    </label>
+    <div class="mt-1">
+      <input
+        type="password"
+        name="password"
+        id="password"
+        autocomplete="current-password"
+        required
+        class="w-full border-gray-500 rounded-sm py-2 focus:border-fonline-500 focus:ring-fonline-500"
+      />
+    </div>
+  </div>
+
+  <div class="flex flex-col sm:flex-row">
+    <input
+      type="submit"
+      value="Anmelden"
+      class="w-full cursor-pointer py-4 px-10 bg-fonline-500 hover:bg-fonline-700 text-white font-bold rounded-l-xl rounded-t-xl transition duration-200 no-underline hover:text-white"
+    />
+    <slot />
+  </div>
+</form>
