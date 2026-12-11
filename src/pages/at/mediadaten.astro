@@ -1,0 +1,131 @@
+---
+// Mediadaten for advertisers (issue #286), replaces the separate site mediadaten.f-online.at.
+// Numbers and texts: src/data/mediadaten.ts
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ButtonLink from '../../components/ButtonLink.astro';
+import Section from '../../components/Section.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Waves from '../../components/Waves.astro';
+import { audience, contactMail, notes, reach, testimonials } from '../../data/mediadaten';
+
+const requestUrl = `mailto:${contactMail}?subject=${encodeURIComponent('Anfrage F-Online Werbung')}`;
+---
+
+<BaseLayout
+  title="Mediadaten – Werben auf F-Online"
+  description="Mit Werbung auf F-Online erreichen Sie jeden dritten Führerscheinanfänger in Österreich. Reichweite, Zielgruppe und Werbeformen der größten Führerschein-Lernplattform Österreichs."
+>
+  <div class="bg-linear-to-r from-fonline-600 via-fonline-700 to-fonline-500 text-white">
+    <Section class="text-center" padding="px-10 md:px-20 lg:px-40 pt-20 pb-5">
+      <p class="uppercase tracking-wider text-fonline-100 font-semibold">Mediadaten</p>
+      <h1 class="text-4xl md:text-5xl font-bold mt-2">Jeden dritten Führerscheinanfänger in Österreich erreichen</h1>
+      <p class="text-xl mt-6 max-w-2xl mx-auto">
+        Auf F-Online erreichen Sie zielgerichtet eine geschlossene Zielgruppe, wie sie kein anderer bieten kann: Ihre
+        Werbung auf der größten Führerschein-Lernplattform Österreichs.
+      </p>
+      <div class="mt-10">
+        <ButtonLink href={requestUrl} variant="secondary">
+          Mediadaten und Preisliste anfragen
+        </ButtonLink>
+      </div>
+    </Section>
+    <Waves />
+  </div>
+
+  <Section class="bg-fonline-50">
+    <SectionHeader
+      title="Marktführer-Reichweite"
+      subtitle="F-Online ist die größte Führerschein-Plattform Österreichs."
+    />
+    <dl class="grid grid-cols-2 lg:grid-cols-5 gap-x-4 gap-y-8 text-center">
+      {reach.map(({ value, label, note }) => (
+        <div class="flex flex-col">
+          <dt class="order-2 text-sm md:text-base text-gray-500 mt-1">
+            {label}
+            {note && <sup>{note}</sup>}
+          </dt>
+          <dd class="order-1 text-3xl md:text-4xl font-bold text-fonline-600">{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <ol class="text-xs text-gray-500 mt-10 list-decimal list-inside">
+      {Object.values(notes).map((note) => (
+        <li>{note}</li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section>
+    <SectionHeader
+      title="Kaufwillige Zielgruppe"
+      subtitle="Junge Menschen, die gerade den Führerschein machen und in einen neuen Lebensabschnitt starten."
+    />
+    <dl class="grid grid-cols-2 lg:grid-cols-5 gap-x-4 gap-y-8 text-center">
+      {audience.map(({ value, label }) => (
+        <div class="flex flex-col">
+          <dt class="order-2 text-sm md:text-base text-gray-500 mt-1">{label}</dt>
+          <dd class="order-1 text-3xl md:text-4xl font-bold text-fonline-600">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+  <Section class="bg-fonline-50">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div>
+        <h2 class="text-3xl font-bold mb-4">Robin-Hood-Image</h2>
+        <p>
+          Jahrelange Markterfahrung seit 2007 und ein solides Angebot an <strong>kostenlosen</strong> und multimedialen
+          Inhalten haben F-Online zur beliebtesten Alternative zu den überholten und teilweise überteuerten Inhalten
+          mancher Fahrschulen werden lassen.
+        </p>
+        <p>
+          Über <strong>3.000 Fünf-Sterne-Bewertungen</strong> im Google Play Store und Apple App Store zeigen, dass
+          Fahrschüler:innen F-Online vertrauen.
+        </p>
+      </div>
+      <div>
+        <h2 class="text-3xl font-bold mb-4">Starke Werbeformen</h2>
+        <p>
+          Neben <strong>Standard-Werbeformaten</strong> (diverse Banner, Fullscreen Ads) bietet F-Online auf Anfrage
+          auch Ad-Blocker-sichere <strong>Branding-Formate</strong>.
+        </p>
+        <p>
+          Zum Beispiel können F-Online-Usern Fragen gestellt werden, die im gewohnten Design zwischen den Prüfungsfragen
+          eingestreut werden. Diese Form eignet sich als Werbeform, aber auch als <strong>Umfragewerkzeug</strong>.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeader
+      title="Hohe Akzeptanz von Werbung"
+      subtitle="Weil F-Online kostenlos ist, wird Werbung gerne in Kauf genommen. Das sagen User im Play Store:"
+    />
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      {testimonials.map(({ name, text }) => (
+        <figure class="flex flex-col bg-fonline-50 rounded-l-xl rounded-t-xl p-4">
+          <blockquote class="italic mb-auto">{text}</blockquote>
+          <figcaption class="text-gray-500 mt-2">– {name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </Section>
+
+  <Section class="bg-fonline-800 text-white text-center">
+    <h2 class="text-3xl md:text-4xl font-bold">Mediadaten und Preisliste anfragen</h2>
+    <p class="mt-4">
+      Schreiben Sie uns an{' '}
+      <a href={requestUrl} class="text-white decoration-white hover:text-fonline-100">
+        {contactMail}
+      </a>
+      , wir melden uns mit allen Details.
+    </p>
+    <div class="mt-8">
+      <ButtonLink href={requestUrl} variant="secondary">
+        Jetzt anfragen
+      </ButtonLink>
+    </div>
+  </Section>
+</BaseLayout>
