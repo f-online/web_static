@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import badgeCheck from '../assets/features/badge-check.svg';
+import video from '../assets/features/video.svg';
 import data from '../assets/features/data.svg';
 import reminder from '../assets/features/reminder.svg';
 import speaker from '../assets/features/speaker.svg';
@@ -7,7 +9,36 @@ import diagram from '../assets/features/diagram.svg';
 import repeat from '../assets/features/repeat.svg';
 import cloud from '../assets/features/cloud.svg';
 
+// What sets F-Online apart, shown first and larger
+const usps = [
+  {
+    name: 'Kosten? Keine!',
+    info: 'F-Online ist und war stets kostenlos und wird es auch bleiben, versprochen! Natürlich kannst du uns mit einer Spende oder dem Kauf der werbefreien Version unterstützen.',
+    icon: speaker,
+  },
+  {
+    name: 'Alle offiziellen Fragen',
+    info: 'Über 3.000 offizielle Prüfungsfragen des Verkehrsministeriums für alle Führerscheinklassen (A, B, C, D, E, F, BE und AM-Moped), immer auf dem aktuellen Stand.',
+    icon: badgeCheck,
+  },
+  {
+    name: 'Erklärvideos',
+    info: 'Zu vielen Fragen erklärt Fahrprüfer und Buchautor Bernhard Hummel in einem Video, warum welche Antwort richtig ist.',
+    icon: video,
+  },
+];
+
 const features = [
+  {
+    name: 'Spaced Repetition',
+    info: 'Mit unserem Lernalgorithmus auf der Spaced Repetition Basis, lernst du nach und nach weitere Frage bei gleichzeitiger Wiederholung und Festigung bereits gelernter Inhalte.',
+    icon: repeat,
+  },
+  {
+    name: 'Mobilität',
+    info: 'Uns ist egal, wo du lernst, hauptsache du tust es! Wir bieten eine Webseite und Apps für die gängigen Anbieter, sodass du stets da weiter machen kannst, wo du aufgehört hast...',
+    icon: cloud,
+  },
   {
     name: 'Daten - Analyse',
     info: 'Durch die vielfache Nutzung von F-Online lernen wir deine Problemstellen kennen und versuchen diese gezielt zu verbessern.',
@@ -19,34 +50,29 @@ const features = [
     icon: reminder,
   },
   {
-    name: 'Kosten? Keine!',
-    info: 'F-Online ist und war stets kostenlos und wird es auch bleiben, versprochen! Natürlich kannst du uns mit einer Spende oder dem Kauf der werbefreien Version unterstützen.',
-    icon: speaker,
-  },
-  {
     name: 'Zahlen, Zahlen, Zahlen',
     info: 'Du magst Statistiken? Wir auch. Mit unserem System kannst du deinen Fortschritt visualisieren und nachverfolgen.',
     icon: diagram,
   },
-  {
-    name: 'Spaced Repetition',
-    info: 'Mit unserem Lernalgorithmus auf der Spaced Repetition Basis, lernst du nach und nach weitere Frage bei gleichzeitiger Wiederholung und Festigung bereits gelernter Inhalte.',
-    icon: repeat,
-  },
-  {
-    name: 'Mobilität',
-    info: 'Uns ist egal, wo du lernst, hauptsache du tust es! Wir bieten eine Webseite und Apps für die gängigen Anbieter, sodass du stets da weiter machen kannst, wo du aufgehört hast...',
-    icon: cloud,
-  },
 ];
 ---
 
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-20">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
+  {usps.map(({ name, info, icon }) => (
+    <div class="text-center bg-fonline-50 rounded-l-xl rounded-t-xl p-6 lg:p-10">
+      <Image src={icon} alt="" class="inline-block h-20 w-20" />
+      <h3 class="text-2xl font-bold text-fonline-700 mt-2 md:mt-5 mb-2">{name}</h3>
+      <p class="text-gray-700">{info}</p>
+    </div>
+  ))}
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 mt-16">
   {features.map(({ name, info, icon }) => (
     <div class="text-center">
-      <Image src={icon} alt={name} class="inline-block h-20 w-20" />
-      <h5 class="text-2xl mt-2 md:mt-5 mb-0">{name}</h5>
-      <p class="text-gray-500">{info}</p>
+      <Image src={icon} alt="" class="inline-block h-12 w-12" />
+      <h3 class="text-lg font-semibold mt-2">{name}</h3>
+      <p class="text-sm text-gray-500">{info}</p>
     </div>
   ))}
 </div>

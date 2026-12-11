@@ -40,6 +40,11 @@ test('start page shows the main sections', async ({ page }) => {
   }
   await expect(page.getByRole('link', { name: 'Mehr Reviews anzeigen' })).toBeVisible();
 
+  // USPs first, then the other features
+  for (const usp of ['Kosten? Keine!', 'Alle offiziellen Fragen', 'Erklärvideos', 'Spaced Repetition']) {
+    await expect(page.getByRole('heading', { level: 3, name: usp })).toBeVisible();
+  }
+
   // FAQ entries open without JavaScript (<details>)
   const faq = page.locator('details').first();
   await faq.locator('summary').click();
