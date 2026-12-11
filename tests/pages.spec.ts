@@ -66,6 +66,15 @@ test('desktop navigation links to the main pages', async ({ page }) => {
   await expect(page).toHaveURL('/at/faq/');
 });
 
+test('reviews show highlighted passages', async ({ page }) => {
+  await page.goto('/at/reviews/');
+  // **...** in src/content/reviews.yaml
+  await expect(
+    page.locator('mark').filter({ hasText: 'Zu 100% die beste App zum lernen für den Schein!' }),
+  ).toBeVisible();
+  await expect(page.getByText('**')).toHaveCount(0);
+});
+
 test.describe('mobile', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 

@@ -17,6 +17,9 @@ const reviews = (await getCollection('reviews'))
   .sort((a, b) => b.date.getTime() - a.date.getTime() || a.name.localeCompare(b.name, 'de'))
   .slice(0, limit);
 
+// "**...**" in the text marks a highlighted passage: odd parts of the split are highlighted
+const textParts = (text: string) => text.split('**').map((part, index) => ({ part, highlight: index % 2 === 1 }));
+
 const formatDate = (date: Date) =>
   date.toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
 ---
@@ -30,7 +33,17 @@ const formatDate = (date: Date) =>
           {formatDate(review.date)}
         </a>
       </div>
-      <div class="mt-2 mb-auto italic">{review.text}</div>
+      <div class="mt-2 mb-auto italic">
+        {textParts(review.text).map(({ part, highlight }) =>
+          highlight ? (
+            <mark class="not-italic font-semibold text-gray-900 bg-fonline-100/60 rounded-sm px-0.5 box-decoration-clone">
+              {part}
+            </mark>
+          ) : (
+            part
+          ),
+        )}
+      </div>
       <div class="flex justify-between mt-2 text-gray-500">
         <a href={review.url} target="_blank" rel="noreferrer" class="no-underline underline-offset-2 hover:underline">
           {`- ${review.name}`}
