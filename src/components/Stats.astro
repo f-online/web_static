@@ -1,15 +1,26 @@
 ---
 import Section from './Section.astro';
 import { stats } from '../data/stats';
+
+// keep "F-Online" together, so it does not break after the hyphen
+const parts = (label: string) => label.split('F-Online');
 ---
 
-<Section class="bg-fonline-50" padding="px-10 md:px-20 lg:px-40 pt-10 pb-0">
-  <dl class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-8 text-center">
+<Section class="bg-fonline-50" padding="px-10 md:px-20 lg:px-40 pt-14 pb-2">
+  <dl class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 md:gap-10 text-center">
     {stats.map(({ value, label }) => (
       <div class="flex flex-col">
-        <dt class="order-2 text-sm md:text-base text-gray-500 mt-1">{label}</dt>
-        <dd class="order-1 text-3xl md:text-5xl font-bold text-fonline-600">{value}</dd>
+        <dt class="order-2 text-sm md:text-base text-gray-500 mt-3 text-balance">
+          {parts(label).map((part, index) => (
+            <>
+              {index > 0 && <span class="whitespace-nowrap">F-Online</span>}
+              {part}
+            </>
+          ))}
+        </dt>
+        <dd class="order-1 text-3xl md:text-4xl xl:text-5xl font-bold text-fonline-600 whitespace-nowrap">{value}</dd>
       </div>
     ))}
   </dl>
+  <div aria-hidden="true" class="w-24 h-0.5 bg-fonline-100 mx-auto mt-12"></div>
 </Section>
