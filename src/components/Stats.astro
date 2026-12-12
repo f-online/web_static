@@ -8,14 +8,14 @@ const parts = (label: string) => label.split(/(\*\*[^*]+\*\*|F-Online)/).filter(
 
 <Section class="bg-fonline-50" padding="px-10 md:px-20 lg:px-40 pt-14 pb-2">
   <dl class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 md:gap-10 text-center">
-    {stats.map(({ prefix, value, label }) => (
+    {stats.map(({ value, label }) => (
       <div class="flex flex-col">
-        <dt class="order-2 text-sm md:text-base text-gray-500 mt-3 text-balance">
+        <dt class="order-2 text-base md:text-lg lg:text-base xl:text-lg text-gray-600 mt-3 text-balance">
           {parts(label).map((part) =>
             part === 'F-Online' ? (
               <span class="whitespace-nowrap">F-Online</span>
             ) : part.startsWith('**') ? (
-              <strong class="font-semibold text-gray-700 underline decoration-fonline-400 decoration-2 underline-offset-4">
+              <strong class="font-semibold text-gray-800 underline decoration-fonline-400 decoration-2 underline-offset-4">
                 {part.slice(2, -2)}
               </strong>
             ) : (
@@ -23,14 +23,7 @@ const parts = (label: string) => label.split(/(\*\*[^*]+\*\*|F-Online)/).filter(
             ),
           )}
         </dt>
-        <dd class="order-1 relative text-3xl md:text-4xl xl:text-5xl font-bold text-fonline-600 whitespace-nowrap">
-          {prefix && (
-            <span class="absolute inset-x-0 -top-6 md:-top-7 text-sm md:text-base font-semibold text-fonline-600">
-              {prefix}{' '}
-            </span>
-          )}
-          {value}
-        </dd>
+        <dd class="order-1 text-3xl md:text-4xl xl:text-5xl font-bold text-fonline-600 whitespace-nowrap">{value}</dd>
       </div>
     ))}
   </dl>
