@@ -8,6 +8,7 @@ import Features from '../../components/Features.astro';
 import Quote from '../../components/Quote.astro';
 import Team from '../../components/Team.astro';
 import FAQ from '../../components/FAQ.astro';
+import Stats from '../../components/Stats.astro';
 import { QUESTIONS_LAST_UPDATE } from '../../data/questionsDate';
 ---
 
@@ -20,8 +21,10 @@ import { QUESTIONS_LAST_UPDATE } from '../../data/questionsDate';
     subtitle={`mit allen offiziellen Fragen (Stand: ${QUESTIONS_LAST_UPDATE}) für die österreichische Fahrprüfung. Wir sind und bleiben gratis!`}
   />
 
+  <Stats />
+
   <Section class="bg-fonline-50">
-    <SectionHeader title="Reviews" subtitle="Das sagen andere Nutzer über F-Online" />
+    <SectionHeader title="Was andere Nutzer sagen" />
     <Reviews limit={6} />
   </Section>
 
@@ -44,10 +47,7 @@ import { QUESTIONS_LAST_UPDATE } from '../../data/questionsDate';
   </Section>
 
   <Section class="bg-fonline-50">
-    <SectionHeader
-      title="Frequently Asked Questions (FAQ)"
-      subtitle="Hast du Fragen oder funktioniert etwas nicht? Nachfolgend findest du die meist gestellten Fragen - vielleicht ist deine Antwort bereits dabei!"
-    />
+    <SectionHeader title="Häufige Fragen" />
     <FAQ limit={5} />
   </Section>
 </BaseLayout>
