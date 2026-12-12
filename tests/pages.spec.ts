@@ -43,7 +43,7 @@ test('start page shows the main sections', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Mehr Reviews anzeigen' })).toBeVisible();
 
   // numbers from src/data/stats.ts
-  await expect(page.getByText('Fragen werden an Spitzentagen im Sommer auf F-Online beantwortet')).toBeVisible();
+  await expect(page.getByText('beantwortete Fragen pro Tag')).toBeVisible();
 
   // USPs first, then the other features
   for (const usp of ['Kosten? Keine!', 'Alle offiziellen Fragen', 'Erklärvideos', 'Spaced Repetition']) {
