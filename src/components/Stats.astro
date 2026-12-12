@@ -2,8 +2,8 @@
 import Section from './Section.astro';
 import { stats } from '../data/stats';
 
-// keep "F-Online" together, so it does not break after the hyphen
-const parts = (label: string) => label.split('F-Online');
+// keep "F-Online" together, so it does not break after the hyphen, and highlight **text**
+const parts = (label: string) => label.split(/(\*\*[^*]+\*\*|F-Online)/).filter(Boolean);
 ---
 
 <Section class="bg-fonline-50" padding="px-10 md:px-20 lg:px-40 pt-14 pb-2">
@@ -11,12 +11,17 @@ const parts = (label: string) => label.split('F-Online');
     {stats.map(({ prefix, value, label }) => (
       <div class="flex flex-col">
         <dt class="order-2 text-sm md:text-base text-gray-500 mt-3 text-balance">
-          {parts(label).map((part, index) => (
-            <>
-              {index > 0 && <span class="whitespace-nowrap">F-Online</span>}
-              {part}
-            </>
-          ))}
+          {parts(label).map((part) =>
+            part === 'F-Online' ? (
+              <span class="whitespace-nowrap">F-Online</span>
+            ) : part.startsWith('**') ? (
+              <strong class="font-semibold text-gray-700 underline decoration-fonline-400 decoration-2 underline-offset-4">
+                {part.slice(2, -2)}
+              </strong>
+            ) : (
+              part
+            ),
+          )}
         </dt>
         <dd class="order-1 relative text-3xl md:text-4xl xl:text-5xl font-bold text-fonline-600 whitespace-nowrap">
           {prefix && (
