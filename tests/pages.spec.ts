@@ -32,12 +32,7 @@ test('start page shows the main sections', async ({ page }) => {
   await expect(page.locator('form[action="//app.f-online.at/auth"]')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Registrieren' }).first()).toBeVisible();
 
-  for (const section of [
-    'Was andere Nutzer sagen',
-    'Warum F-Online?',
-    'Unser Team',
-    'Frequently Asked Questions (FAQ)',
-  ]) {
+  for (const section of ['Was andere Nutzer sagen', 'Warum F-Online?', 'Unser Team', 'Häufige Fragen']) {
     await expect(page.getByRole('heading', { level: 2, name: section })).toBeVisible();
   }
   await expect(page.getByRole('link', { name: 'Mehr Reviews anzeigen' })).toBeVisible();
@@ -147,7 +142,7 @@ test.describe('mobile', () => {
 const staticPages: [string, string][] = [
   ['/at/about-us/', 'Die erste und einzige kostenlose Führerschein-Lernplattform in Österreich'],
   ['/at/agb/', 'Allgemeine Geschäftsbedingungen'],
-  ['/at/faq/', 'Frequently Asked Questions (FAQ)'],
+  ['/at/faq/', 'Häufige Fragen'],
   ['/at/kontakt/', 'Kontakt & Impressum'],
   ['/at/reviews/', 'Was andere Nutzer sagen'],
   ['/at/fragenupdate-01-01-2025/', 'Fragenupdate 01.01.2025'],

@@ -17,21 +17,21 @@ const team = [
 ];
 ---
 
-<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-0">
   {team.map(({ name, position, image }) => (
-    <div class="flex flex-col items-center text-center p-5">
-      <div class="mx-auto mb-5 relative">
+    <div class="flex flex-col items-center text-center p-2">
+      <div class="mx-auto mb-3 relative">
         <Image
           src={image}
           alt={name}
-          width={128}
-          height={128}
+          width={96}
+          height={96}
           densities={[1, 2]}
-          class="h-32 w-32 object-cover rounded-l-xl rounded-t-xl"
+          class="h-24 w-24 object-cover rounded-l-xl rounded-t-xl"
         />
       </div>
-      <p class="text-xl text-center p-0">{name}</p>
-      <p class="text-gray-500 text-center p-0">{position}</p>
+      <p class="text-lg lg:text-base leading-snug text-center text-balance p-0">{name}</p>
+      <p class="text-sm text-gray-500 text-center p-0 mt-1">{position}</p>
     </div>
   ))}
 </div>

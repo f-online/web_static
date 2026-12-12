@@ -27,10 +27,7 @@ const { title, subtitle, seoTitle, description, faqLimit } = Astro.props.frontma
   </Section>
 
   <Section>
-    <SectionHeader
-      title="Weitere Fragen?"
-      subtitle="Hast du Fragen oder funktioniert etwas nicht? Nachfolgend findest du die meist gestellten Fragen - vielleicht ist deine Antwort bereits dabei!"
-    />
+    <SectionHeader title="Weitere Fragen?" />
     <FAQ limit={faqLimit} />
   </Section>
 </BaseLayout>
