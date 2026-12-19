@@ -1,0 +1,205 @@
+---
+// PDF shop: the question books as PDF, one per module, paid with PayPal.
+// Modules, prices and the PayPal client id come from the app's API (f-online/web, ShopService),
+// which also creates and captures the PayPal order and mails the download links.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Heart from '../../icons/heart.svg';
+import { QUESTIONS_LAST_UPDATE } from '../../data/questionsDate';
+
+// for local tests against another backend, e.g. PUBLIC_SHOP_API=http://app.f-online.local
+const shopApi = import.meta.env.PUBLIC_SHOP_API || 'https://app.f-online.at';
+---
+
+<BaseLayout
+  title="Fragenkatalog als PDF"
+  description="Alle offiziellen Führerschein-Prüfungsfragen mit Bildern und Lösungen als PDF zum Ausdrucken."
+  noindex
+>
+  <Section class="bg-fonline-50" padding="px-5 md:px-20 lg:px-40 py-20">
+    <SectionHeader
+      title="Fragenkatalog als PDF"
+      subtitle={`Alle offiziellen Prüfungsfragen mit Bildern und richtigen Antworten zum Ausdrucken. Fragenstand: ${QUESTIONS_LAST_UPDATE}`}
+    />
+
+    <div class="bg-white px-6 md:px-10 py-6 rounded-xl max-w-2xl mx-auto">
+      <p id="shop-loading">Module werden geladen …</p>
+      <noscript>
+        <p>Bitte aktiviere JavaScript, um im Shop einzukaufen.</p>
+      </noscript>
+
+      <div id="shop-unavailable" class="text-red-500" hidden>
+        Der Shop ist gerade nicht erreichbar. Bitte versuche es später nochmals oder schreib uns an
+        <a href="mailto:info@f-online.at">info@f-online.at</a>.
+      </div>
+
+      <form id="shop-form" hidden>
+        <p class="mb-4">Wähle die Module, die du brauchst. Du erhältst die PDFs sofort nach der Zahlung per E-Mail.</p>
+
+        <fieldset id="shop-products" class="divide-y divide-gray-200 border-y border-gray-200">
+          <legend class="sr-only">Module</legend>
+        </fieldset>
+
+        <div class="flex justify-between font-bold text-lg mt-4">
+          <span>Gesamt (inkl. 20% MwSt.)</span>
+          <span id="shop-total"></span>
+        </div>
+
+        <!-- TODO Wolfgang: check the wording (digital content, FAGG) -->
+        <label class="flex items-start gap-3 mt-6 text-sm">
+          <input id="shop-consent" type="checkbox" class="mt-1 rounded" />
+          <span>
+            Ich stimme zu, dass F-Online die PDFs sofort nach der Zahlung bereitstellt, und nehme zur Kenntnis, dass ich
+            damit mein Rücktrittsrecht verliere. Es gelten die <a href="/at/agb/">AGB</a>.
+          </span>
+        </label>
+
+        <p id="shop-hint" class="text-sm text-gray-500 my-4">
+          Wähle mindestens ein Modul und bestätige den Hinweis, um zu bezahlen.
+        </p>
+
+        <div id="shop-failed" class="text-center my-4 text-red-500" hidden>
+          Ein Problem ist aufgetreten. Bitte versuche es erneut oder schreib uns an
+          <a href="mailto:info@f-online.at">info@f-online.at</a>.
+        </div>
+
+        <div id="paypal-buttons" class="mt-4"></div>
+      </form>
+
+      <div id="shop-success" class="text-center" hidden>
+        <div class="text-fonline-500 p-4 font-bold text-4xl inline-flex items-center">
+          <Heart class="mr-2" />
+          Vielen Dank!
+        </div>
+        <p>
+          Wir haben dir die Download-Links an <strong id="shop-email"></strong> geschickt. Du kannst die PDFs auch
+          gleich hier herunterladen:
+        </p>
+        <ul id="shop-links" class="my-4 space-y-2"></ul>
+      </div>
+    </div>
+  </Section>
+
+  <template id="shop-product">
+    <label class="flex items-center gap-3 py-3 cursor-pointer">
+      <input type="checkbox" name="module" class="rounded" />
+      <span data-name></span>
+      <span data-price class="ml-auto whitespace-nowrap"></span>
+    </label>
+  </template>
+
+  <script is:inline define:vars={{ shopApi }}>
+    (function () {
+      var show = function (id, visible) {
+        document.getElementById(id).toggleAttribute('hidden', !visible);
+      };
+      var euro = function (cents) {
+        return new Intl.NumberFormat('de-AT', { style: 'currency', currency: 'EUR' }).format(cents / 100);
+      };
+      var products = [];
+      var consent = document.getElementById('shop-consent');
+
+      var selected = function () {
+        return Array.from(document.querySelectorAll('input[name="module"]:checked')).map(function (input) {
+          return input.value;
+        });
+      };
+      // only for display, the server computes the amount from its own prices
+      var update = function () {
+        var modules = selected();
+        var total = products.reduce(function (sum, product) {
+          return modules.indexOf(product.id) >= 0 ? sum + product.price : sum;
+        }, 0);
+        document.getElementById('shop-total').textContent = euro(total);
+        var ready = modules.length > 0 && consent.checked;
+        show('shop-hint', !ready);
+        return ready;
+      };
+      var post = function (path, body) {
+        return fetch(shopApi + path, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body || {}),
+        }).then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        });
+      };
+      var fail = function () {
+        show('shop-failed', true);
+      };
+
+      var showLinks = function (result) {
+        document.getElementById('shop-email').textContent = result.email;
+        var list = document.getElementById('shop-links');
+        result.links.forEach(function (link) {
+          var item = document.createElement('li');
+          var anchor = document.createElement('a');
+          anchor.href = link.url;
+          anchor.textContent = 'Fragenkatalog ' + link.name + ' (PDF)';
+          item.appendChild(anchor);
+          list.appendChild(item);
+        });
+        show('shop-form', false);
+        show('shop-success', true);
+      };
+
+      var loadPayPal = function (clientId, currency) {
+        var sdk = document.createElement('script');
+        sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(clientId) + '&currency=' + currency;
+        sdk.onerror = fail;
+        sdk.onload = function () {
+          window.paypal
+            .Buttons({
+              style: { color: 'blue' },
+              onClick: function (data, actions) {
+                show('shop-failed', false);
+                return update() ? actions.resolve() : actions.reject();
+              },
+              createOrder: function () {
+                return post('/shop/order', { modules: selected() }).then(function (order) {
+                  return order.id;
+                });
+              },
+              onApprove: function (data) {
+                return post('/shop/order/' + encodeURIComponent(data.orderID) + '/capture')
+                  .then(showLinks)
+                  .catch(fail);
+              },
+              onError: fail,
+            })
+            .render('#paypal-buttons');
+        };
+        document.head.appendChild(sdk);
+      };
+
+      fetch(shopApi + '/shop/products')
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          products = data.products;
+          var template = document.getElementById('shop-product');
+          var fieldset = document.getElementById('shop-products');
+          products.forEach(function (product) {
+            var row = template.content.cloneNode(true);
+            row.querySelector('input').value = product.id;
+            row.querySelector('[data-name]').textContent = product.name;
+            row.querySelector('[data-price]').textContent = euro(product.price);
+            fieldset.appendChild(row);
+          });
+          document.getElementById('shop-form').addEventListener('change', update);
+          update();
+          show('shop-loading', false);
+          show('shop-form', true);
+          loadPayPal(data.clientId, data.currency);
+        })
+        .catch(function () {
+          show('shop-loading', false);
+          show('shop-unavailable', true);
+        });
+    })();
+  </script>
+</BaseLayout>

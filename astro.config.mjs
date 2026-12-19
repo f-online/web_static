@@ -11,8 +11,10 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // the upgrade page only works when opened from the app (?account=...), so keep it out of search results
-      filter: (page) => !page.startsWith('https://www.f-online.app/upgrade/'),
+      // the upgrade page only works when opened from the app (?account=...), so keep it out of search results;
+      // the shop is not public yet (noindex)
+      filter: (page) =>
+        !page.startsWith('https://www.f-online.app/upgrade/') && !page.startsWith('https://www.f-online.app/at/shop/'),
     }),
   ],
   vite: {

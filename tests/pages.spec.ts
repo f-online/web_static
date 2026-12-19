@@ -229,3 +229,69 @@ test('upgrade page with account shows the payment step', async ({ page }) => {
   await expect(page.locator('[data-account]').first()).toHaveText('test@example.com');
   await expect(page.getByText('Werbefreies Lernkonto test@example.com für 4,99 EUR')).toBeVisible();
 });
+
+test('shop page shows the modules from the API and pays with PayPal', async ({ page }) => {
+  // fake app API (f-online/web, ShopController) and a fake PayPal SDK that exposes its callbacks
+  const orders: unknown[] = [];
+  await page.route('https://app.f-online.at/shop/products', (route) =>
+    route.fulfill({
+      json: {
+        clientId: 'test-client',
+        currency: 'EUR',
+        products: [
+          { id: 'GW', name: 'Grundwissen (Basismodul)', price: 490 },
+          { id: 'B', name: 'B – Auto', price: 590 },
+        ],
+      },
+    }),
+  );
+  await page.route('https://app.f-online.at/shop/order', (route) => {
+    orders.push(route.request().postDataJSON());
+    return route.fulfill({ json: { id: 'ORDER123' } });
+  });
+  await page.route('https://app.f-online.at/shop/order/ORDER123/capture', (route) =>
+    route.fulfill({
+      json: {
+        email: 'buyer@example.com',
+        links: [{ module: 'B', name: 'B – Auto', url: 'https://app.f-online.at/shop/download/ORDER123/B/1/x' }],
+      },
+    }),
+  );
+  await page.route(/^https:\/\/www\.paypal\.com\/sdk\/js\?client-id=test-client&currency=EUR$/, (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: 'window.paypal = { Buttons: function (options) { window.paypalOptions = options; return { render: function () {} }; } };',
+    }),
+  );
+
+  await page.goto('/at/shop/');
+  await expectLayout(page);
+  await expect(page.getByRole('heading', { level: 2, name: 'Fragenkatalog als PDF' })).toBeVisible();
+  await expect(page.locator('#shop-total')).toHaveText(/0,00/);
+  await expect(page.locator('#shop-hint')).toBeVisible();
+
+  await page.getByRole('checkbox', { name: /B – Auto/ }).check();
+  await expect(page.locator('#shop-total')).toHaveText(/5,90/);
+  await page.getByRole('checkbox', { name: /Rücktrittsrecht/ }).check();
+  await expect(page.locator('#shop-hint')).toBeHidden();
+
+  await page.waitForFunction(() => 'paypalOptions' in window);
+  const orderId = await page.evaluate(() => (window as any).paypalOptions.createOrder());
+  expect(orderId).toBe('ORDER123');
+  expect(orders).toEqual([{ modules: ['B'] }]);
+
+  await page.evaluate(() => (window as any).paypalOptions.onApprove({ orderID: 'ORDER123' }));
+  await expect(page.locator('#shop-success')).toBeVisible();
+  await expect(page.locator('#shop-email')).toHaveText('buyer@example.com');
+  await expect(page.getByRole('link', { name: 'Fragenkatalog B – Auto (PDF)' })).toHaveAttribute(
+    'href',
+    'https://app.f-online.at/shop/download/ORDER123/B/1/x',
+  );
+});
+
+test('shop page tells when the shop is not available', async ({ page }) => {
+  // all external requests are blocked, so the API cannot be reached
+  await page.goto('/at/shop/');
+  await expect(page.locator('#shop-unavailable')).toBeVisible();
+  await expect(page.locator('#shop-form')).toBeHidden();
+});
