@@ -57,6 +57,12 @@ The explanation-video thumbnails are downloaded by `downloadThumbnails.sh` from 
 | Redirects                     | `public/_redirects`                                                                        |
 | Static files                  | `public/` (served as-is, e.g. `ads.txt`, `media/*.pdf`)                                    |
 
+### PDF shop
+
+`/at/shop/` (`src/pages/at/shop.astro`) sells the question catalogue as PDF, one per module, with PayPal. The page only shows the modules and handles the PayPal buttons: modules, prices and the PayPal client id come from the app (`GET https://app.f-online.at/shop/products`), which also creates and checks the payment and mails the download links (repository `f-online/web`, `ShopService`, see its README). Change prices there, not here.
+To test against another backend, build with `PUBLIC_SHOP_API`, e.g. `PUBLIC_SHOP_API=http://app.f-online.local npm run dev`.
+The page is not linked yet and kept out of search results (`noindex`, sitemap filter in `astro.config.mjs`).
+
 ### Add a Fragenupdate
 
 Copy an existing `src/pages/at/fragenupdate-*.md` file. The file name becomes the URL (`/at/fragenupdate-01-01-2025/`). Adjust the front matter (`title`, `subtitle`, `seoTitle`, `description`, optional `faqLimit`) and write the text in Markdown.

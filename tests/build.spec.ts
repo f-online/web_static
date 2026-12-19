@@ -25,6 +25,7 @@ test('all pages are built', () => {
     'at/login/index.html',
     'at/mediadaten/index.html',
     'at/reviews/index.html',
+    'at/shop/index.html',
     'at/fahrschulen/index.html',
     'at/fragenupdate-01-01-2025/index.html',
     'at/fragenupdate-18-11-2024/index.html',
@@ -67,16 +68,18 @@ test('sitemap lists the pages', () => {
   expect(sitemap).toContain('<loc>https://www.f-online.app/at/fahrschulen/</loc>');
   expect(sitemap).toContain('<loc>https://www.f-online.app/at/fragenkatalog/frage/12/</loc>');
   expect(sitemap).not.toContain('/upgrade/');
+  expect(sitemap).not.toContain('/shop/');
   expect(sitemap).not.toContain('404');
 
   expect(read('robots.txt')).toContain('Sitemap: https://www.f-online.app/sitemap-index.xml');
   expect(read('at/index.html')).toContain('<link rel="sitemap" href="/sitemap-index.xml">');
   expect(read('at/index.html')).not.toContain('noindex');
   expect(read('upgrade/index.html')).toContain('<meta name="robots" content="noindex">');
+  expect(read('at/shop/index.html')).toContain('<meta name="robots" content="noindex">');
 });
 
 test('no JavaScript bundles are shipped', () => {
-  // the site works without client-side JS; only small inline scripts (Matomo, PayPal on /upgrade/) are allowed
+  // the site works without client-side JS; only small inline scripts (Matomo, PayPal on /upgrade/ and /at/shop/) are allowed
   expect(files('.').filter((file) => /\.m?js$/.test(file))).toEqual([]);
 });
 
